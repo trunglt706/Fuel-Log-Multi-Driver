@@ -19,6 +19,8 @@ return array(
 	 */
 
 	'_root_' => 'welcome/index',
+	'mensest' => 'Mensest/index',
+	'vanila' => 'Vanila/index',
 
 	/**
 	 * -------------------------------------------------------------------------

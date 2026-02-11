@@ -27,7 +27,7 @@ return array(
 	 *
 	 */
 
-	// 'base_url' => null,
+	'base_url' => 'http://localhost:8000/',
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -43,7 +43,7 @@ return array(
 	 *
 	 */
 
-	// 'url_suffix' => '',
+	'url_suffix' => '',
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -77,7 +77,7 @@ return array(
 	 *
 	 */
 
-	// 'caching' => false,
+	'caching' => false,
 
 	// 'cache_lifetime' => 3600,
 
@@ -90,7 +90,7 @@ return array(
 
 	// 'ob_callback' => null,
 
-	// 'errors' => array(
+	 'errors' => array(
 		/**
 		 * ---------------------------------------------------------------------
 		 *  Which errors should we show, but continue execution? You can add
@@ -103,7 +103,7 @@ return array(
 		 * ---------------------------------------------------------------------
 		 */
 
-		// 'continue_on' => array(),
+		 'continue_on' => array(E_NOTICE, E_WARNING, E_DEPRECATED),
 
 		/**
 		 * ---------------------------------------------------------------------
@@ -113,7 +113,7 @@ return array(
 		 * ---------------------------------------------------------------------
 		 */
 
-		// 'throttle' => 10,
+		'throttle' => 10,
 
 		/**
 		 * ---------------------------------------------------------------------
@@ -121,7 +121,7 @@ return array(
 		 * ---------------------------------------------------------------------
 		 */
 
-		// 'notices' => true,
+		'notices' => true,
 
 		/**
 		 * ---------------------------------------------------------------------
@@ -129,8 +129,8 @@ return array(
 		 * ---------------------------------------------------------------------
 		 */
 
-		// 'render_prior' => false,
-	// ),
+		'render_prior' => false,
+	 ),
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -142,19 +142,19 @@ return array(
 	 *  The default language.
 	 */
 
-	// 'language' => 'en',
+	'language' => 'vi',
 
 	/**
 	 *  Fallback language when file isn't available for default language.
 	 */
 
-	// 'language_fallback' => 'en',
+	'language_fallback' => 'en',
 
 	/**
 	 *  PHP set_locale() setting. Use null to not set.
 	 */
 
-	// 'locale' => 'en_US',
+	'locale' => null,
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -162,7 +162,7 @@ return array(
 	 * -------------------------------------------------------------------------
 	 */
 
-	// 'encoding' => 'UTF-8',
+	'encoding' => 'UTF-8',
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -180,7 +180,7 @@ return array(
 	 *  Change the server's default timezone. This is optional.
 	 */
 
-	// 'default_timezone' => null,
+	'default_timezone' => null,
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -198,9 +198,9 @@ return array(
 	 *
 	 */
 
-	// 'log_threshold'   => Fuel::L_WARNING,
-	// 'log_path'        => APPPATH.'logs/',
-	// 'log_date_format' => 'Y-m-d H:i:s',
+	'log_threshold'   => Fuel::L_WARNING,
+	'log_path'        => APPPATH.'logs/',
+	'log_date_format' => 'Y-m-d H:i:s',
 
 	/**
 	 * -------------------------------------------------------------------------
@@ -215,12 +215,12 @@ return array(
 		 * ---------------------------------------------------------------------
 		 */
 
-		// 'csrf_autoload'            => false,
-		// 'csrf_autoload_methods'    => array('post', 'put', 'delete'),
-		// 'csrf_bad_request_on_fail' => false,
-		// 'csrf_auto_token'          => false,
-		// 'csrf_token_key'           => 'fuel_csrf_token',
-		// 'csrf_expiration'          => 0,
+		'csrf_autoload'            => false,
+		'csrf_autoload_methods'    => array('post', 'put', 'delete'),
+		'csrf_bad_request_on_fail' => false,
+		'csrf_auto_token'          => false,
+		'csrf_token_key'           => 'fuel_csrf_token',
+		'csrf_expiration'          => 0,
 
 		/**
 		 * ---------------------------------------------------------------------

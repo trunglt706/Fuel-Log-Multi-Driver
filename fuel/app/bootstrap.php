@@ -15,7 +15,19 @@ require COREPATH.'bootstrap.php';
 
 // Add framework overload classes here
 \Autoloader::add_classes(array(
-	// Example: 'View' => APPPATH.'classes/myview.php',
+    'Errorhandler' => APPPATH.'classes/exception/my_errorhandler.php',
+    'Log_Manager_Custom' => APPPATH.'classes/log/manager_custom.php',
+    'Log_Abstract_ChannelHandler' => APPPATH.'classes/log/abstracts/channel_handler.php',
+    'Log_Contracts_ChannelHandlerInterface' => APPPATH.'classes/log/interfaces/channel_handler.php',
+    'Log_Contracts_DriverInterface' => APPPATH.'classes/log/interfaces/driver.php',
+    'Log_Drivers_ChatworkDriver' => APPPATH.'classes/log/drivers/chatwork.php',
+    'Log_Drivers_TelegramDriver' => APPPATH.'classes/log/drivers/telegram.php',
+    'Log_Projects_Mensest_ChatworkHandler' => APPPATH.'classes/log/projects/mensest/chatwork.php',
+    'Log_Projects_Mensest_TelegramHandler' => APPPATH.'classes/log/projects/mensest/telegram.php',
+    'Log_Projects_Vanila_ChatworkHandler' => APPPATH.'classes/log/projects/vanila/chatwork.php',
+    'Log_Projects_Vanila_TelegramHandler' => APPPATH.'classes/log/projects/vanila/telegram.php',
+
+    'Oil\\Command' => APPPATH.'classes/oil/command.php',
 ));
 
 // Register the autoloader
