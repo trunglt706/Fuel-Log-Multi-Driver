@@ -19,11 +19,13 @@ class Log_Projects_Mensest_ChatworkHandler extends \Log_Abstract_ChannelHandler
      */
     protected function buildMessage(\Throwable $e): string
     {
-        return "🔥 PROJECT MENSET ERROR 🔥\n"
+        return "[info][title]SYSTEM ERROR[/title]\n"
+            . "🔥 PROJECT MENSET ERROR 🔥\n"
             . "Env: " . \Fuel::$env . "\n"
             . "Message: {$e->getMessage()}\n"
             . "File: {$e->getFile()}:{$e->getLine()}\n"
-            . "Time: " . date('Y-m-d H:i:s');
+            . "Time: " . date('Y-m-d H:i:s')
+            . "\n[/info]";
     }
 
     /**

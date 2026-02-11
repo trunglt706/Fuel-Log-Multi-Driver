@@ -29,7 +29,7 @@ class Controller_Mensest extends Controller
 	 */
 	public function action_index()
 	{
-		ddd();
+		// ddd();
 		throw new Exception("Error Processing Request", 1);
 		
 		return Response::forge(View::forge('mensest/index'));

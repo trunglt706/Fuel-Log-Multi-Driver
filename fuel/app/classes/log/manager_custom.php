@@ -13,38 +13,47 @@ class Log_Manager_Custom
      */
     public static function send(\Throwable $e): void
     {
-        \Log::error('Log_Manager_Custom: Sending exception to handlers', ['exception' => $e]);
         try {
-            \Config::load('log', true);
-            $project = self::detectProjectFromUrl();
-
+            $project = self::detectProject($e);
             if (!$project) {
-                $project = self::detectProjectFromFile($e);
+                return;
             }
-
-            if (!$project) {
-                $project = self::detectFromCli();
-            }
-
-            if (!$project) return;
-
-            $map = \Config::get('log.map', []);
-
-            if (!isset($map[$project])) return;
-
-            foreach ($map[$project] as $handlerClass) {
-
-                if (!class_exists($handlerClass)) continue;
-
-                $handler = new $handlerClass($project);
-
-                if ($handler instanceof \Log_Contracts_ChannelHandlerInterface) {
-                    $handler->send($e);
-                }
+            
+            $handlers = self::getHandlersForProject($project);
+            foreach ($handlers as $handlerClass) {
+                self::dispatchToHandler($handlerClass, $project, $e);
             }
         } catch (\Throwable $internal) {
             // tránh loop vô hạn
         }
+    }
+
+    protected static function getHandlersForProject(string $project): array
+    {
+        $map = \Config::get('log.map', []);
+        return $map[$project] ?? [];
+    }
+
+    protected static function dispatchToHandler(string $handlerClass, string $project, \Throwable $e): void
+    {
+        if (!class_exists($handlerClass)) {
+            return;
+        }
+
+        $handler = new $handlerClass($project);
+
+        if ($handler instanceof \Log_Contracts_ChannelHandlerInterface) {
+            $handler->send($e);
+        }
+    }
+
+    protected static function detectProject(\Throwable $e): ?string
+    {
+        \Config::load('log', true);
+
+        return self::detectProjectFromUrl()
+            ?? self::detectProjectFromFile($e)
+            ?? self::detectFromCli();
     }
 
     /**

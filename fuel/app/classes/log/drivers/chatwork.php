@@ -22,8 +22,7 @@ class Log_Drivers_ChatworkDriver implements Log_Contracts_DriverInterface
 
             $url = "https://api.chatwork.com/v2/rooms/{$config['room_id']}/messages";
 
-            // Chatwork khuyến nghị format trong [info]
-            $body = "[info][title]SYSTEM ERROR[/title]\n{$message}\n[/info]";
+            $body = $message;
 
             $postData = http_build_query([
                 'body' => $body
