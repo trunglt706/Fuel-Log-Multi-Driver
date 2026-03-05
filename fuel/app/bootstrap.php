@@ -24,8 +24,8 @@ require COREPATH.'bootstrap.php';
     'Log_Drivers_TelegramDriver' => APPPATH.'classes/log/drivers/telegram.php',
     'Log_Projects_Mensest_ChatworkHandler' => APPPATH.'classes/log/projects/mensest/chatwork.php',
     'Log_Projects_Mensest_TelegramHandler' => APPPATH.'classes/log/projects/mensest/telegram.php',
-    'Log_Projects_Vanila_ChatworkHandler' => APPPATH.'classes/log/projects/vanila/chatwork.php',
-    'Log_Projects_Vanila_TelegramHandler' => APPPATH.'classes/log/projects/vanila/telegram.php',
+    'Log_Projects_Menvani_ChatworkHandler' => APPPATH.'classes/log/projects/menvani/chatwork.php',
+    'Log_Projects_Menvani_TelegramHandler' => APPPATH.'classes/log/projects/menvani/telegram.php',
 
     'Oil\\Command' => APPPATH.'classes/oil/command.php',
 ));
